@@ -12,8 +12,19 @@ class ProductService {
 
     if (response.statusCode == 200) {
       List<ProductModel> listProduct = productModelFromJson(response.body);
-      log("Message__${jsonEncode(listProduct)}");
       return listProduct;
+    } else {
+      log("Error__${response.statusCode}");
+      return [];
+    }
+  }
+
+  Future<Object> fetchProductByID(int? id) async {
+        var url = Uri.https(AppConfig().baseUrl, "${AppConfig().product}/${id}");
+    var response = await http.get(url);
+    if (response.statusCode == 200) {
+      ProductModel product = ProductModel.fromJson(json.decode(response.body));
+      return product;
     } else {
       log("Error__${response.statusCode}");
       return [];

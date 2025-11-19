@@ -14,23 +14,20 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-
-final  _productService = ProductService();
-List<ProductModel> _listProduct = [];
+  final _productService = ProductService();
+  List<ProductModel> _listProduct = [];
   @override
   void initState() {
     fetchProductService();
     super.initState();
-
   }
 
-void fetchProductService() async {
-  var listProduct = await _productService.fetchProductService();
-  setState(() {
-    _listProduct = listProduct;
-  });
-  print("Message__${jsonEncode(listProduct)}");
-}
+  void fetchProductService() async {
+    var listProduct = await _productService.fetchProductService();
+    setState(() {
+      _listProduct = listProduct;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -39,11 +36,11 @@ void fetchProductService() async {
         children: [
           _buildBanner(),
           _buildTitle("Shop by Category"),
-          _buildCategory(),
+          _buildCategory(), 
           _buildTitle("Drink"),
-          _buildProductList(context,_listProduct),
+          _buildProductList(context, _listProduct),
           _buildTitle("Pizza"),
-          _buildProductList(context,_listProduct),
+          _buildProductList(context, _listProduct),
         ],
       ),
     );
@@ -131,7 +128,8 @@ void fetchProductService() async {
       ),
     );
   }
-  _buildProductList(BuildContext context, List<ProductModel> listProduct) {
+
+   _buildProductList(BuildContext context, List<ProductModel> listProduct) {
     return Container(
       height: 200,
       child: ListView.builder(
@@ -147,7 +145,11 @@ void fetchProductService() async {
   Widget _buildProductItem(BuildContext context, ProductModel product) {
     return InkWell(
       onTap: () {
-        Navigator.pushNamed(context, ProductDetail.routeName);
+        Navigator.pushNamed(
+          context,
+          ProductDetail.routeName,
+          arguments: {"id": product.id},
+        );
       },
       child: Container(
         padding: EdgeInsets.all(5),
@@ -197,9 +199,13 @@ void fetchProductService() async {
               children: [
                 Text(
                   "\$${product.price}",
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14,color: Colors.orange),
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 14,
+                    color: Colors.orange,
+                  ),
                 ),
-                Icon(Icons.shopping_cart, size: 18, color: Colors.blue,),
+                Icon(Icons.shopping_cart, size: 18, color: Colors.blue),
               ],
             ),
           ],

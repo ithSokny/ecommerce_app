@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class CategoryPage extends StatelessWidget {
-  static const String routeName = "/category"; // ✅ static const
+  static const String routeName = "/category";
 
   @override
   Widget build(BuildContext context) {
