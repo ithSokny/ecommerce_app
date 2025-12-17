@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class FavoritePage extends StatelessWidget {
-  static const String routeName = "/favorite"; // ✅ static const
+  static const String routeName = "/favorite";
 
   @override
   Widget build(BuildContext context) {

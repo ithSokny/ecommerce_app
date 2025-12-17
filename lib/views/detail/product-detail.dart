@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:ecommerce_app/model/model-product.dart';
 import 'package:ecommerce_app/services/product-service.dart';
+import 'package:ecommerce_app/views/card/card-page.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -17,7 +18,7 @@ class _ProductDetailState extends State<ProductDetail> {
   final ProductService _productService = ProductService();
   int? id;
   ProductModel? _productData;
-int cartCount = 0;
+  int cartCount = 0;
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -27,15 +28,18 @@ int cartCount = 0;
       fetchProductByID(id);
     }
   }
-  void addToCart() {
-  setState(() {
-    cartCount++;
-  });
 
-  ScaffoldMessenger.of(context).showSnackBar(
-    const SnackBar(content: Text("Added to Cart")),
-  );
-}
+  int qty = 1;
+
+  void addToCart() {
+    setState(() {
+      cartCount++;
+    });
+
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(const SnackBar(content: Text("Added to Cart")));
+  }
 
   void fetchProductByID(int? id) async {
     if (id == null) return;
@@ -54,45 +58,21 @@ int cartCount = 0;
   _getProduct() async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     var product = prefs.getString('product');
-    print(product);
     if (product != null) {
       setState(() {
         _productData = ProductModel.fromJson(json.decode(product));
       });
     }
-
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Product Detail"),
-        centerTitle: true,
-        actions: [
-          Stack(
-            children: [
-              const Icon(Icons.shopping_cart),
-              Positioned(
-                top: -5,
-                right: 0,
-                child: Container(
-                  padding: const EdgeInsets.all(2),
-                  decoration: const BoxDecoration(
-                    color: Colors.red,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Text(
-                    "$cartCount",
-                    style: TextStyle(color: Colors.white, fontSize: 12),
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(width: 10),
-        ],
-      ),
+  title: const Text("Product Detail"),
+  centerTitle: true
+
+),
       body: _productData == null
           ? const Center(child: CircularProgressIndicator())
           : ListView(
@@ -147,20 +127,44 @@ int cartCount = 0;
                             ),
                           ),
                           const Spacer(),
-                          _buildButton(
-                            "Add to Cart",
-                            const Color.fromARGB(255, 54, 219, 32),
-                            Colors.green,
-                            Colors.white,
-                            () => addToCart(),
+                          InkWell(
+                            onTap: () {
+                              setState(() {
+                                if (qty > 1) qty--;
+                              });
+                            },
+                            child: Container(
+                              padding: EdgeInsets.all(6),
+                              decoration: BoxDecoration(
+                                color: Colors.grey.shade200,
+                                borderRadius: BorderRadius.circular(5),
+                              ),
+                              child: Icon(Icons.remove, size: 18),
+                            ),
                           ),
-                          const SizedBox(width: 10),
-                          _buildButton(
-                            "Buy Now",
-                            const Color.fromARGB(255, 54, 219, 32),
-                            Colors.white,
-                            Colors.green,
-                            () => addToCart(),
+                          SizedBox(width: 10),
+                          Text(
+                            "$qty",
+                            style: TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          SizedBox(width: 10),
+                          InkWell(
+                            onTap: () {
+                              setState(() {
+                                qty++;
+                              });
+                            },
+                            child: Container(
+                              padding: EdgeInsets.all(6),
+                              decoration: BoxDecoration(
+                                color: Colors.green.shade200,
+                                borderRadius: BorderRadius.circular(5),
+                              ),
+                              child: Icon(Icons.add, size: 18),
+                            ),
                           ),
                         ],
                       ),
@@ -186,7 +190,14 @@ int cartCount = 0;
                         style: const TextStyle(fontSize: 16),
                       ),
 
-                      const SizedBox(height: 20),
+                      const SizedBox(height: 15),
+                      _buildButton(
+                        "Add to Cart",
+                        Colors.green,
+                        Colors.white,
+                        Colors.green,
+                        addToCart,
+                      ),
                     ],
                   ),
                 ),
@@ -204,15 +215,21 @@ _buildButton(
   Function() onTap,
 ) {
   return InkWell(
-    onTap: onTap, 
+    onTap: onTap,
     child: Container(
+      width: double.infinity,
+      height: 40,
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
         border: Border.all(color: borderColor),
         color: background,
         borderRadius: BorderRadius.circular(5),
       ),
-      child: Text(title, style: TextStyle(color: textColor)),
+      child: Text(
+        title,
+        style: TextStyle(color: textColor, fontSize: 16),
+        textAlign: TextAlign.center,
+      ),
     ),
   );
 }

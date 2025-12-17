@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:ecommerce_app/model/model-product.dart';
 import 'package:ecommerce_app/services/product-service.dart';
+import 'package:ecommerce_app/views/banner/banner.dart';
 import 'package:ecommerce_app/views/detail/product-detail.dart';
 import 'package:flutter/material.dart';
 
@@ -34,27 +35,17 @@ class _HomePageState extends State<HomePage> {
     return Scaffold(
       body: ListView(
         children: [
-          _buildBanner(),
+          BannerSlider(), 
           _buildTitle("Shop by Category"),
           _buildCategory(), 
           _buildTitle("Drink"),
           _buildProductList(context, _listProduct),
-          _buildTitle("Pizza"),
-          _buildProductList(context, _listProduct),
+
         ],
       ),
     );
   }
 
-  _buildBanner() {
-    return Container(
-      height: 200,
-      margin: EdgeInsets.symmetric(horizontal: 10),
-      clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(borderRadius: BorderRadius.circular(10)),
-      child: Image.asset("assets/img/img_1.png", fit: BoxFit.cover),
-    );
-  }
 
   _buildTitle(String title) {
     return Padding(
@@ -76,12 +67,11 @@ class _HomePageState extends State<HomePage> {
   }
 
   var listCategory = [
-    {"title": "fresh juice", "image": "juice.png"},
-    {"title": "Drink", "image": "drink.png"},
-    {"title": "Pizza", "image": "Pizza.png"},
-    {"title": "fresh juice", "image": "juice.png"},
-    {"title": "Drink", "image": "drink.png"},
-    {"title": "Pizza", "image": "Pizza.png"},
+    {"title": "electronics", "image": "electronics.jpg"},
+    {"title": "women's clothing", "image": "womenclothing.jpg"},
+    {"title": "men' sclothing", "image": "menclothing.jpg"},
+    {"title": "jewelery", "image": "jewelery.jpg"},
+
   ];
 
   _buildCategory() {
@@ -132,6 +122,7 @@ class _HomePageState extends State<HomePage> {
    _buildProductList(BuildContext context, List<ProductModel> listProduct) {
     return Container(
       height: 200,
+      margin: EdgeInsets.symmetric(horizontal: 5),
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
         itemCount: listProduct.length,
